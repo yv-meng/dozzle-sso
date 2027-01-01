@@ -1,0 +1,22 @@
+[Unit]
+Description=Dozzle Log Viewer Hub
+After=network.target
+
+[Service]
+Type=simple
+User=dozzle-sso
+Group=dozzle-sso
+ExecStart=/usr/local/dozzle-sso/bin/dozzle-sso
+Environment=DATA_DIR=/usr/local/dozzle-sso/data
+MemoryMax=256M
+CPUQuota=50%
+LimitNOFILE=65536
+LimitNPROC=128
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/usr/local/dozzle-sso/data /usr/local/dozzle-sso/logs /var/api -/tmp/api
+PrivateDevices=true
+
+[Install]
+WantedBy=multi-user.target
